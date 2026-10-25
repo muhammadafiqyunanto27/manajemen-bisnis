@@ -1,93 +1,51 @@
 // Pembagian bab untuk UTS Manajemen Bisnis
-// Bab 1–6 = daftar bab dari dosen pengampu (Moh Haris, SE, M.Si)
-// Bab 7–12 = pendalaman dari file PPT lain di folder materi (kepemimpinan, DISC, dll.)
+// 6 bab sesuai daftar dari dosen pengampu (Moh Haris, SE, M.Si).
+// Tiap bab isinya gabungan pembahasan dari file PPT kuliah (kepemimpinan, DISC,
+// 7 kebiasaan, masalah & hambatan sudah dilebur ke bab yang sesuai temanya).
 // `topics` = nomor topik (n) pada data intisari/topics.ts
 export interface BabUts {
 	n: number;
 	title: string;
 	desc: string;
 	topics: number[];
-	pendalaman?: boolean;
 }
 
 export const babUts: BabUts[] = [
 	{
 		n: 1,
 		title: 'Pendahuluan',
-		desc: 'Pengertian bisnis, ruang lingkup, fungsi & jenis bisnis',
+		desc: 'Pengertian bisnis menurut para ahli, ruang lingkup, fungsi & jenis-jenis bisnis',
 		topics: [1],
 	},
 	{
 		n: 2,
 		title: 'Bisnis dan Lingkungan',
-		desc: 'Lingkungan internal, eksternal mikro & makro',
+		desc: 'Lingkungan internal, eksternal mikro & makro, beserta manfaat analisisnya',
 		topics: [2],
 	},
 	{
 		n: 3,
-		title: 'Manajemen Bisnis (Perencanaan dan Pengorganisasian)',
-		desc: 'Perencanaan strategis, struktur organisasi & pengorganisasian',
-		topics: [3, 4],
+		title: 'Manajemen Bisnis (perencanaan dan pengorganisasian)',
+		desc: 'Perencanaan & alat-alatnya, struktur organisasi, kepemimpinan (gaya & teori kontingensi)',
+		topics: [3, 4, 5, 6, 7, 8, 9],
 	},
 	{
 		n: 4,
 		title: 'Karakter Wirausaha',
-		desc: '9 karakter wirausaha & 3 paradigma',
-		topics: [10],
+		desc: '9 karakter wirausaha, 7 kebiasaan efektif Covey & karakter DISC',
+		topics: [10, 11, 12],
 	},
 	{
 		n: 5,
 		title: 'Gagasan Usaha',
-		desc: 'Gagasan usaha, ATM & SWOT untuk ide bisnis kreatif',
+		desc: 'Gagasan usaha, 4 tahap produk, waralaba, metode ATM & analisis SWOT',
 		topics: [13, 14],
 	},
 	{
 		n: 6,
 		title: 'Bisnis Plan dengan BMC',
-		desc: 'Business Model Canvas, Value Proposition Canvas & business plan',
-		topics: [15],
-	},
-	{
-		n: 7,
-		title: 'Kepemimpinan (Leadership)',
-		desc: 'Definisi para ahli, 5 perspektif & prinsip kepemimpinan',
-		topics: [5],
-		pendalaman: true,
-	},
-	{
-		n: 8,
-		title: 'Gaya-Gaya Kepemimpinan',
-		desc: 'Otoriter, demokratis & laissez-faire',
-		topics: [6, 7, 8],
-		pendalaman: true,
-	},
-	{
-		n: 9,
-		title: 'Kepemimpinan Kontingensi',
-		desc: 'Hersey & Blanchard, Path-Goal, LPC, LMX & Vroom-Yetton',
-		topics: [9],
-		pendalaman: true,
-	},
-	{
-		n: 10,
-		title: '7 Kebiasaan Efektif',
-		desc: 'Tujuh kebiasaan Stephen R. Covey',
-		topics: [11],
-		pendalaman: true,
-	},
-	{
-		n: 11,
-		title: 'Karakter DISC',
-		desc: 'Empat tipe kepribadian & penerapannya untuk wirausaha',
-		topics: [12],
-		pendalaman: true,
-	},
-	{
-		n: 12,
-		title: 'Masalah dan Hambatan Bisnis',
-		desc: '10 masalah, 10 hambatan & solusinya',
-		topics: [16],
-		pendalaman: true,
+		desc: 'Business Model Canvas, business plan, serta masalah & hambatan bisnis',
+		topics: [15, 16],
 	},
 ];
 
@@ -174,6 +132,30 @@ export const definisiAhli: Record<number, string[]> = {
 	],
 	15: [
 		'<strong>Osterwalder (2012)</strong> — BMC adalah alat strategi untuk mendeskripsikan model bisnis & menggambarkan dasar pemikiran tentang bagaimana organisasi menciptakan, memberikan, dan menangkap nilai.',
+	],
+	4: [
+		'<strong>Moh Haris, SE, M.Si</strong> — pengorganisasian (organizing) merupakan proses penyusunan struktur organisasi yang sesuai dengan tujuan organisasi, sumber daya yang dimilikinya, dan lingkungan yang melingkupinya.',
+		'<strong>Pengorganisasian</strong> — pemerincian seluruh kegiatan untuk mencapai tujuan, pembagian beban kerja total menjadi kegiatan logis per orang, & pengadaan mekanisme koordinasi agar jadi kesatuan terpadu & harmonis.',
+		'<strong>Pembagian Kerja</strong> — pemerincian tugas agar setiap individu bertanggung jawab atas sekumpulan kegiatan terbatas (spesialisasi).',
+		'<strong>Departementalisasi</strong> — pengelompokan kegiatan kerja yang sejenis & saling berhubungan agar dikerjakan bersama; dasarnya: fungsi, produk, wilayah, langganan, proses, waktu, pelayanan, alfa-numerik, proyek/matriks.',
+	],
+	14: [
+		'<strong>ATM (Amati – Tiru – Modifikasi)</strong> — metode mencari gagasan usaha kreatif: amati usaha pesaing (mempelajari produk, strategi, manajemen), tiru prinsip/sistem/proses/peralatan/pemasaran/standar pelayanan/fighting spirit, lalu modifikasi dengan sentuhan karakter & kondisi sendiri agar tidak monoton & terlihat segar (modifikasi 4P: Place, Price, Product, Promotion).',
+		'<strong>Analisis SWOT</strong> — metode menggambarkan kondisi & mengevaluasi masalah/proyek/konsep bisnis berdasarkan faktor internal (Strengths, Weaknesses) & eksternal (Opportunities, Threats); hanya menggambarkan situasi & evaluasi, <em>bukan pemecah masalah</em>.',
+		'<strong>4 Penilaian Peluang Bisnis</strong> — ide jadi peluang bila lolos: pasar, potensi pertumbuhan, biaya, & risiko (mengacu konsep "Japan Invention Unusefulness" — ide bagus belum tentu peluang).',
+	],
+	16: [
+		'<strong>Moh Haris, SE, M.Si</strong> — hambatan = tantangan/rintangan yang menghambat pertumbuhan & keberhasilan usaha; berasal dari internal perusahaan, lingkungan eksternal, atau dinamika pasar.',
+		'<strong>Masalah Keuangan</strong> — arus kas tidak lancar, pengeluaran > pemasukan; penyebab utama kegagalan bisnis; solusi: manajemen keuangan baik & anggaran realistis.',
+		'<strong>Kurangnya Strategi Pemasaran</strong> — produk/jasa tidak dikenal; solusi: digital marketing, media sosial, SEO, iklan berbayar, program loyalitas, identifikasi target pasar.',
+		'<strong>Persaingan Ketat</strong> — harga turun, margin tipis; solusi: diferensiasi (keunikan & nilai jual), bangun loyalitas, harga kompetitif, inovasi berkelanjutan, pelayanan unggul.',
+		'<strong>SDM Berkualitas</strong> — sulit mencari & mempertahankan; solusi: kompensasi kompetitif, lingkungan nyaman, pelatihan berkala, insentif berbasis kinerja.',
+		'<strong>Manajemen Waktu Buruk</strong> — solusi: kalender digital, prioritas urgensi, delegasi, hindari multitasking, metode Pomodoro.',
+		'<strong>Kurangnya Inovasi</strong> — solusi: riset pasar rutin, umpan balik, investasi R&D, kolaborasi startup/influencer.',
+		'<strong>Layanan Pelanggan Buruk</strong> — solusi: respons cepat, empati, chatbot/sistem tiket, komunikasi multi-channel.',
+		'<strong>Kesulitan Skalabilitas</strong> — solusi: rencana ekspansi matang (LRAC & SRAC), automasi, cari investor.',
+		'<strong>Regulasi & Perizinan Rumit</strong> — solusi: konsultasi ahli hukum, kepatuhan dokumen & pajak, pantau perubahan regulasi.',
+		'<strong>Ketergantungan Satu Sumber Pendapatan</strong> — solusi: diversifikasi produk/layanan jadi multiple aliran pendapatan.',
 	],
 };
 

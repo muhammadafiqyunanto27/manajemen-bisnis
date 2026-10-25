@@ -167,6 +167,19 @@ export const intisari: Poin[] = [
 					'Evaluasi Prestasi',
 				],
 			},
+			{
+				nama: 'Alat Perencanaan Operasional',
+				apa: 'Alat bantu untuk menyusun & menjadwalkan kegiatan operasional perusahaan — dari penjadwalan sederhana sampai teknik kuantitatif.',
+				isi: [
+					'Penjadwalan — daftar kegiatan & urutan waktu pelaksanaannya',
+					'Bagan Gantt — membandingkan hasil aktual dengan rencana',
+					'PERT — menjadwalkan proyek rumit yang kegiatannya saling bergantung',
+					'Analisis Titik Impas — titik saat penerimaan total menutup biaya total',
+					'Linear Programming — teknik matematika untuk masalah alokasi sumber daya',
+					'Teori Antrean — menyeimbangkan biaya layanan & biaya menunggu',
+					'Anggaran — pendapatan, pengeluaran, laba, kas, modal, variabel & tetap',
+				],
+			},
 		],
 	},
 	{

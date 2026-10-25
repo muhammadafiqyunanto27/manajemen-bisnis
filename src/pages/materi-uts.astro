@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { intisari, kutipan } from '../data/intisari';
-import { babUts, utsInfo } from '../data/materiUts';
+import { babUts, definisiAhli, utsInfo } from '../data/materiUts';
 
 const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 
@@ -12,39 +12,35 @@ const babs = babUts.map((b) => {
 		list,
 		poin: list.reduce((s, t) => s + t.poin.length, 0),
 		istilah: list.reduce((s, t) => s + t.istilah.length, 0),
+		definisi: list.reduce((s, t) => s + (definisiAhli[t.n]?.length ?? 0), 0),
 		kutipan: kutipan.filter((k) => b.topics.includes(k.topik)).length,
 	};
 });
-const utama = babs.filter((b) => !b.pendalaman);
-const pendalaman = babs.filter((b) => b.pendalaman);
 const totalPoin = babs.reduce((s, b) => s + b.poin, 0);
-const totalKutipan = kutipan.length;
+const totalDefinisi = babs.reduce((s, b) => s + b.definisi, 0);
 ---
 
 <Layout
-	title="Materi UTS Manajemen Bisnis — 6 Bab Utama + Pendalaman + Kutipan Tokoh"
-	description="Materi UTS Manajemen Bisnis: 6 bab utama sesuai daftar dosen, ditambah pendalaman kepemimpinan, DISC & lainnya dari file PPT — lengkap dengan definisi para ahli, istilah kunci & kutipan tokoh."
+	title="Materi UTS Manajemen Bisnis — 6 Bab Lengkap + Kutipan Tokoh"
+	description="Materi UTS Manajemen Bisnis: 6 bab sesuai daftar dosen — pembahasan gabungan dari file PPT, lengkap dengan definisi para ahli, istilah kunci & kutipan tokoh."
 	active="materi-uts"
 	crumb={`Materi UTS · ${babUts.length} Bab`}
 	heading="Materi UTS Manajemen Bisnis"
-	subheading={`6 bab utama + ${pendalaman.length} bab pendalaman dari file PPT lain → ${totalPoin} poin hafalan, definisi para ahli, istilah kunci & ${totalKutipan} kutipan tokoh. Tiap bab satu halaman biar ringan.`}
+	subheading={`${babUts.length} bab sesuai daftar UTS (${utsInfo.date}) — pembahasan gabungan dari file PPT: ${totalPoin} poin hafalan, ${totalDefinisi} definisi para ahli, istilah kunci & ${kutipan.length} kutipan tokoh.`}
 >
 	<div class="wrap page-body">
 		<p class="note">
-			<b>UTS: {utsInfo.date}</b> · Dosen pengampu: {utsInfo.dosen}. Enam bab pertama sesuai daftar
-			materi dari dosen; bab pendalaman melengkapi materi dari file PPT lain di folder kuliah
-			(kepemimpinan, DISC, dll.). Klik bab untuk membaca poin hafalan, definisi para ahli, istilah
-			kunci & kutipan tokohnya. Cari kata tertentu dengan <b>Ctrl + K</b>.
+			<b>UTS: {utsInfo.date}</b> · Dosen pengampu: {utsInfo.dosen}. Enam bab di bawah ini sesuai
+			daftar materi dari dosen — tiap bab sudah digabung dengan pembahasan dari file PPT kuliah
+			(perencanaan, kepemimpinan, gaya-gayanya, kontingensi, 7 kebiasaan, DISC, masalah &amp;
+			hambatan) mengikuti temanya, biar lengkap tapi tetap gampang dipelajari. Klik bab untuk
+			membaca poin hafalan, definisi para ahli, istilah kunci &amp; kutipan tokohnya. Cari kata
+			tertentu dengan <b>Ctrl + K</b>.
 		</p>
-
-		<div class="sec-title">
-			<h2>Bab Utama</h2>
-			<span class="sec-hint">sesuai daftar materi UTS dari dosen · {utama.length} bab</span>
-		</div>
 		<div class="syl-chapter">
 			<ul class="syl-topics syl--preview">
 				{
-					utama.map((b) => (
+					babs.map((b) => (
 						<li>
 							<a class="syl-row" href={`${base}/materi-uts/${b.n}`}>
 								<span class="syl-n">{b.n}</span>
@@ -53,8 +49,8 @@ const totalKutipan = kutipan.length;
 										Bab {b.n} · {b.title}
 									</b>
 									<small>
-										{b.list.length} topik · {b.poin} poin hafalan · {b.istilah} istilah
-										kunci · {b.kutipan} kutipan
+										{b.list.length} topik · {b.poin} poin hafalan · {b.definisi} definisi
+										ahli · {b.istilah} istilah kunci · {b.kutipan} kutipan
 									</small>
 								</span>
 								<span class="syl-arrow" aria-hidden="true">→</span>
@@ -64,35 +60,6 @@ const totalKutipan = kutipan.length;
 				}
 			</ul>
 		</div>
-
-		<div class="sec-title">
-			<h2>Bab Pendalaman</h2>
-			<span class="sec-hint">dari file PPT lain (kepemimpinan, DISC & lainnya) · {pendalaman.length} bab</span>
-		</div>
-		<div class="syl-chapter">
-			<ul class="syl-topics syl--preview">
-				{
-					pendalaman.map((b) => (
-						<li>
-							<a class="syl-row" href={`${base}/materi-uts/${b.n}`}>
-								<span class="syl-n">{b.n}</span>
-								<span class="syl-main">
-									<b>
-										Bab {b.n} · {b.title}
-									</b>
-									<small>
-										{b.list.length} topik · {b.poin} poin hafalan · {b.istilah} istilah
-										kunci · {b.kutipan} kutipan
-									</small>
-								</span>
-								<span class="syl-arrow" aria-hidden="true">→</span>
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-
 		<p class="note">
 			Mau semua kutipan sekaligus? Buka <a href={`${base}/intisari/kutipan`}>Kutipan Tokoh</a>.
 			Versi ringkas seluruh topik ada di <a href={`${base}/intisari`}>Intisari &amp; Hafalan</a>.
