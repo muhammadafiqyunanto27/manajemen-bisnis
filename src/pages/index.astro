@@ -5,6 +5,7 @@ import { topics } from '../data/topics';
 import { soalUts } from '../data/soalUts';
 import { latihanSoal } from '../data/latihanSoal';
 import { intisari, kutipan } from '../data/intisari';
+import { tesLisan } from '../data/tesLisan';
 
 const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 const pakets = new Set(latihanSoal.map((s) => s.paket)).size;
@@ -69,6 +70,13 @@ const poinCount = intisari.reduce((s, t) => s + t.poin.length, 0);
 				<span class="quick-body">
 					<b>Latihan Soal</b>
 					<small>{latihanSoal.length} soal dalam {pakets} paket — kerjakan dulu, buka kunci jawabannya sesudahnya.</small>
+				</span>
+			</a>
+			<a class="quick-card" href={`${base}/tes-lisan`}>
+				<span class="quick-num">{tesLisan.length}</span>
+				<span class="quick-body">
+					<b>Persiapan Tes Lisan</b>
+					<small>{tesLisan.length} topik — bisnis plan, BMC, masalah & etika bisnis, active income, manajemen keuangan, dan investasi. Lengkap dengan tanya-jawab.</small>
 				</span>
 			</a>
 		</div>

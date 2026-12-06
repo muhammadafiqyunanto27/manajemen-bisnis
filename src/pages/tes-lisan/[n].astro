@@ -1,0 +1,81 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Pager from '../../components/Pager.astro';
+import { tesLisan, type TopikLisan } from '../../data/tesLisan';
+
+export function getStaticPaths() {
+	const b = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+	const items = tesLisan.map((x) => ({
+		n: x.n,
+		short: String(x.n),
+		href: `${b}/tes-lisan/${x.n}`,
+	}));
+	return tesLisan.map((topik) => ({
+		params: { n: String(topik.n) },
+		props: { topik, current: topik.n, items },
+	}));
+}
+
+interface Props {
+	topik: TopikLisan;
+	current: number;
+	items: { n: number; short: string; href: string }[];
+}
+
+const { topik, current, items } = Astro.props;
+---
+
+<Layout
+	title={`${topik.n}. ${topik.judul} — Persiapan Tes Lisan`}
+	description={`Persiapan tes lisan Manajemen Bisnis: ${topik.judul} — ${topik.desc}. Poin inti, istilah kunci, dan tanya-jawab.`}
+	active="tes-lisan"
+	crumb={`Persiapan Tes Lisan · Topik ${topik.n} dari ${tesLisan.length}`}
+	heading={`${topik.n}. ${topik.judul}`}
+	subheading={`${topik.desc} · ${topik.poin.length} poin inti · ${topik.istilah.length} istilah kunci · ${topik.qa.length} tanya-jawab`}
+>
+	<div class="wrap page-body">
+		<div class="inti-grid">
+			<article class="card inti">
+				<h3>
+					<span class="tag inti-n">{String(topik.n).padStart(2, '0')}</span>
+					Poin Inti
+				</h3>
+				<ul class="inti-list">
+					{topik.poin.map((p) => (
+						<li set:html={p} />
+					))}
+				</ul>
+
+				<div class="istilah-wrap">
+					<h4 class="istilah-title">Istilah Kunci</h4>
+					{topik.istilah.map((ist) => (
+						<div class="istilah">
+							<p class="istilah-apa" set:html={`<b>${ist.nama}</b> — ${ist.apa}`} />
+							<ol class="istilah-isi">
+								{ist.isi.map((x) => (
+									<li set:html={x} />
+								))}
+							</ol>
+						</div>
+					))}
+				</div>
+
+				<div class="istilah-wrap">
+					<h4 class="istilah-title">Pertanyaan &amp; Jawaban Inti</h4>
+					<div class="qa-list">
+						{topik.qa.map((q, i) => (
+							<div class="qa-item">
+								<p class="qa-q">
+									<span class="qa-n">{i + 1}</span>
+									{q.tanya}
+								</p>
+								<p class="qa-a" set:html={q.jawab} />
+							</div>
+						))}
+					</div>
+				</div>
+			</article>
+		</div>
+	</div>
+	<Pager items={items} current={current} unit="topik" />
+</Layout>

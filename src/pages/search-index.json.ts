@@ -4,6 +4,7 @@ import { soalUts } from '../data/soalUts';
 import { latihanSoal } from '../data/latihanSoal';
 import { intisari, kutipan } from '../data/intisari';
 import { babUts, definisiAhli } from '../data/materiUts';
+import { tesLisan } from '../data/tesLisan';
 
 const chapOfInti = new Map(topics.map((t) => [t.n, t.chapter]));
 const intisariRecords = [
@@ -68,6 +69,21 @@ const babUtsRecords = babUts.map((bab) => {
 	};
 });
 
+const tesLisanRecords = tesLisan.map((t) => ({
+	kind: 'Tes Lisan',
+	url: `tes-lisan/${t.n}`,
+	title: `${t.n}. ${t.judul} — Persiapan Tes Lisan`,
+	meta: `Tes Lisan · ${t.desc}`,
+	text: [
+		t.desc,
+		...t.poin.map((p) => p.replace(/<[^>]+>/g, '')),
+		...t.istilah.map(
+			(ist) => `${ist.nama} ${ist.apa.replace(/<[^>]+>/g, '')} ${ist.isi.join(' ')}`
+		),
+		...t.qa.map((q) => `${q.tanya} ${q.jawab.replace(/<[^>]+>/g, '')}`),
+	].join(' '),
+}));
+
 export const GET: APIRoute = () => {
 	const records = [
 		...topics.map((t) => {
@@ -96,6 +112,7 @@ export const GET: APIRoute = () => {
 		})),
 		...intisariRecords,
 		...babUtsRecords,
+		...tesLisanRecords,
 	];
 	return new Response(JSON.stringify(records), {
 		headers: { 'Content-Type': 'application/json; charset=utf-8' },

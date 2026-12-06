@@ -1187,6 +1187,46 @@ ol.istilah-isi li::marker {
 	margin-top: 6px;
 	font-size: 12.5px;
 }
+.qa-list {
+	display: grid;
+	gap: 10px;
+}
+.qa-item {
+	padding: 11px 14px;
+	background: var(--surface-2, var(--surface));
+	border: 1px solid var(--border);
+	border-radius: var(--r-sm, 8px);
+}
+p.qa-q {
+	display: flex;
+	gap: 9px;
+	align-items: baseline;
+	margin: 0 0 5px;
+	font-size: 14.5px;
+	font-weight: 700;
+	line-height: 1.5;
+}
+.qa-n {
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	font-family: var(--sans);
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--on-inverse);
+	background: var(--ink);
+}
+p.qa-a {
+	margin: 0;
+	padding-left: 29px;
+	font-size: 14px;
+	line-height: 1.6;
+	color: var(--ink);
+}
 .kutipan-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
