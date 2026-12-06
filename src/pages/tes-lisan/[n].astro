@@ -23,31 +23,55 @@ interface Props {
 }
 
 const { topik, current, items } = Astro.props;
+
+const sections = [
+	{ id: 'poin', label: 'Poin Inti' },
+	{ id: 'istilah', label: 'Istilah Kunci' },
+	{ id: 'kasus', label: 'Studi Kasus' },
+	{ id: 'qa', label: 'Tanya–Jawab' },
+	{ id: 'sumber', label: 'Sumber' },
+];
+
+const jenisClass = (jenis: string) =>
+	jenis === 'Materi PPT' ? 'jenis-materi' : jenis === 'Referensi' ? 'jenis-referensi' : 'jenis-ilustrasi';
 ---
 
 <Layout
 	title={`${topik.n}. ${topik.judul} — Persiapan Tes Lisan`}
-	description={`Persiapan tes lisan Manajemen Bisnis: ${topik.judul} — ${topik.desc}. Poin inti, istilah kunci, dan tanya-jawab.`}
+	description={`Persiapan tes lisan Manajemen Bisnis: ${topik.judul} — ${topik.desc}. Poin inti, istilah kunci, studi kasus, tanya-jawab, dan sumber.`}
 	active="tes-lisan"
 	crumb={`Persiapan Tes Lisan · Topik ${topik.n} dari ${tesLisan.length}`}
 	heading={`${topik.n}. ${topik.judul}`}
-	subheading={`${topik.desc} · ${topik.poin.length} poin inti · ${topik.istilah.length} istilah kunci · ${topik.qa.length} tanya-jawab`}
+	subheading={`${topik.desc} · ${topik.poin.length} poin inti · ${topik.istilah.length} istilah · ${topik.kasus.length} studi kasus · ${topik.qa.length} tanya-jawab`}
 >
 	<div class="wrap page-body">
-		<div class="inti-grid">
-			<article class="card inti">
+		<nav class="jump-nav" aria-label="Lompat ke bagian">
+			{sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
+		</nav>
+
+		<div class="lisan-stack">
+			<article class="card inti" id="poin">
 				<h3>
-					<span class="tag inti-n">{String(topik.n).padStart(2, '0')}</span>
+					<span class="tag inti-n">01</span>
 					Poin Inti
 				</h3>
+				<p class="sec-lead">
+					Rangkuman yang harus bisa kamu jelaskan dengan kata sendiri saat ditanya.
+				</p>
 				<ul class="inti-list">
 					{topik.poin.map((p) => (
 						<li set:html={p} />
 					))}
 				</ul>
+			</article>
 
-				<div class="istilah-wrap">
-					<h4 class="istilah-title">Istilah Kunci</h4>
+			<article class="card inti" id="istilah">
+				<h3>
+					<span class="tag inti-n">02</span>
+					Istilah Kunci
+				</h3>
+				<p class="sec-lead">Definisi singkat beserta isi yang perlu disebut kalau diminta menjelaskan.</p>
+				<div class="istilah-list">
 					{topik.istilah.map((ist) => (
 						<div class="istilah">
 							<p class="istilah-apa" set:html={`<b>${ist.nama}</b> — ${ist.apa}`} />
@@ -59,21 +83,78 @@ const { topik, current, items } = Astro.props;
 						</div>
 					))}
 				</div>
+			</article>
 
-				<div class="istilah-wrap">
-					<h4 class="istilah-title">Pertanyaan &amp; Jawaban Inti</h4>
-					<div class="qa-list">
-						{topik.qa.map((q, i) => (
-							<div class="qa-item">
-								<p class="qa-q">
-									<span class="qa-n">{i + 1}</span>
-									{q.tanya}
-								</p>
-								<p class="qa-a" set:html={q.jawab} />
+			<article class="card inti" id="kasus">
+				<h3>
+					<span class="tag inti-n">03</span>
+					Studi Kasus &amp; Contoh
+				</h3>
+				<p class="sec-lead">
+					Contoh dari materi PPT, referensi, dan ilustrasi — pakai untuk menjawab pertanyaan
+					&quot;contohnya apa?&quot;.
+				</p>
+				<div class="kasus-list">
+					{topik.kasus.map((k) => (
+						<div class="kasus-item">
+							<div class="kasus-head">
+								<span class={`kasus-jenis ${jenisClass(k.jenis)}`}>{k.jenis}</span>
+								<b>{k.judul}</b>
 							</div>
-						))}
-					</div>
+							<p class="kasus-konteks" set:html={k.konteks} />
+							<p class="kasus-label">Yang bisa dipelajari</p>
+							<ul class="kasus-pelajaran">
+								{k.pelajaran.map((p) => (
+									<li set:html={p} />
+								))}
+							</ul>
+						</div>
+					))}
 				</div>
+			</article>
+
+			<article class="card inti" id="qa">
+				<h3>
+					<span class="tag inti-n">04</span>
+					Pertanyaan &amp; Jawaban Inti
+				</h3>
+				<p class="sec-lead">Tutup jawabannya, coba jelaskan ulang, lalu buka untuk mengecek.</p>
+				<div class="qa-list">
+					{topik.qa.map((q, i) => (
+						<div class="qa-item">
+							<p class="qa-q">
+								<span class="qa-n">{i + 1}</span>
+								{q.tanya}
+							</p>
+							<p class="qa-a" set:html={q.jawab} />
+						</div>
+					))}
+				</div>
+			</article>
+
+			<article class="card inti" id="sumber">
+				<h3>
+					<span class="tag inti-n">05</span>
+					Sumber &amp; Jenis Contoh
+				</h3>
+				<ul class="sumber-list">
+					{topik.sumber.map((s) => (
+						<li>
+							{s.href ? (
+								<a href={s.href} target="_blank" rel="noopener noreferrer">
+									{s.label}
+								</a>
+							) : (
+								<span class="sumber-label">{s.label}</span>
+							)}
+							{s.catatan && <span class="sumber-catatan"> — {s.catatan}</span>}
+						</li>
+					))}
+				</ul>
+				<p class="sumber-note">
+					<b>Materi PPT</b> = file kuliah · <b>Referensi</b> = sumber daring yang dicantumkan ·
+					<b>Ilustrasi</b> = contoh yang disusun untuk memperjelas konsep, bukan kasus nyata.
+				</p>
 			</article>
 		</div>
 	</div>

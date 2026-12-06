@@ -80,7 +80,12 @@ const tesLisanRecords = tesLisan.map((t) => ({
 		...t.istilah.map(
 			(ist) => `${ist.nama} ${ist.apa.replace(/<[^>]+>/g, '')} ${ist.isi.join(' ')}`
 		),
+		...t.kasus.map(
+			(k) =>
+				`${k.jenis} ${k.judul} ${k.konteks.replace(/<[^>]+>/g, '')} ${k.pelajaran.join(' ')}`
+		),
 		...t.qa.map((q) => `${q.tanya} ${q.jawab.replace(/<[^>]+>/g, '')}`),
+		...t.sumber.map((s) => `${s.label} ${s.catatan ?? ''}`),
 	].join(' '),
 }));
 

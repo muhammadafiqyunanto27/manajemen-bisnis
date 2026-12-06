@@ -5,24 +5,42 @@ import { tesLisan, tesLisanInfo } from '../data/tesLisan';
 const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 const totalPoin = tesLisan.reduce((s, t) => s + t.poin.length, 0);
 const totalIstilah = tesLisan.reduce((s, t) => s + t.istilah.length, 0);
+const totalKasus = tesLisan.reduce((s, t) => s + t.kasus.length, 0);
 const totalQa = tesLisan.reduce((s, t) => s + t.qa.length, 0);
 ---
 
 <Layout
 	title="Persiapan Tes Lisan — Manajemen Bisnis"
-	description="Persiapan tes lisan Manajemen Bisnis: bisnis plan, BMC, masalah bisnis, etika bisnis, active income, permodalan & manajemen keuangan, serta pengembangan investasi — lengkap dengan pertanyaan & jawaban inti."
+	description="Persiapan tes lisan Manajemen Bisnis: bisnis plan, BMC, masalah bisnis, etika bisnis, active income, permodalan & manajemen keuangan, serta pengembangan investasi — lengkap dengan studi kasus, pertanyaan & jawaban, dan sumber."
 	active="tes-lisan"
 	crumb={`Persiapan Tes Lisan · ${tesLisan.length} Topik`}
 	heading="Persiapan Tes Lisan"
-	subheading={`${tesLisan.length} topik · ${totalPoin} poin inti · ${totalIstilah} istilah kunci · ${totalQa} tanya-jawab. Tiap topik satu halaman — baca poinnya, kuasai istilahnya, lalu uji dengan pertanyaan di bawahnya.`}
+	subheading={`${tesLisan.length} topik · ${totalPoin} poin inti · ${totalIstilah} istilah · ${totalKasus} studi kasus · ${totalQa} tanya-jawab. Tiap topik satu halaman: pahami poinnya, kuasai istilahnya, latih dengan kasus, lalu uji dengan tanya-jawab.`}
 >
 	<div class="wrap page-body">
 		<p class="note">
-			<b>{tesLisanInfo.date}</b> · Dosen pengampu: {tesLisanInfo.dosen}. Halaman ini disusun untuk
-			menghadapi tes lisan: tiap topik punya <b>poin inti</b> untuk dijelaskan dengan kata sendiri,
-			<b>istilah kunci</b> yang harus bisa didefinisikan, dan <b>pertanyaan yang mungkin ditanya</b>
-			beserta jawaban intinya. Cari kata tertentu dengan <b>Ctrl + K</b>.
+			<b>{tesLisanInfo.date}</b> · Dosen pengampu: {tesLisanInfo.dosen}. Disusun untuk menghadapi
+			tes lisan: tiap topik punya <b>poin inti</b> untuk dijelaskan dengan kata sendiri,
+			<b>istilah kunci</b>, <b>studi kasus</b> dari materi PPT + referensi, dan{' '}
+			<b>pertanyaan yang mungkin ditanya</b> beserta jawaban intinya. Cari kata tertentu dengan{' '}
+			<b>Ctrl + K</b>.
 		</p>
+
+		<div class="cara-pakai">
+			<div>
+				<b>1. Pahami poin inti</b>
+				<span>Baca alurnya dulu, lalu coba ceritakan ulang tanpa melihat teks.</span>
+			</div>
+			<div>
+				<b>2. Kuasai istilah &amp; kasus</b>
+				<span>Hafalkan definisi singkat dan siapkan satu contoh untuk tiap konsep.</span>
+			</div>
+			<div>
+				<b>3. Uji dengan tanya-jawab</b>
+				<span>Tutup jawaban, jawab sendiri, baru cek dan perbaiki yang masih meleset.</span>
+			</div>
+		</div>
+
 		<div class="syl-chapter">
 			<ul class="syl-topics syl--preview">
 				{
@@ -34,7 +52,7 @@ const totalQa = tesLisan.reduce((s, t) => s + t.qa.length, 0);
 									<b>{t.judul}</b>
 									<small>
 										{t.desc} · {t.poin.length} poin · {t.istilah.length} istilah ·{' '}
-										{t.qa.length} tanya-jawab
+										{t.kasus.length} kasus · {t.qa.length} tanya-jawab
 									</small>
 								</span>
 								<span class="syl-arrow" aria-hidden="true">→</span>
@@ -47,6 +65,8 @@ const totalQa = tesLisan.reduce((s, t) => s + t.qa.length, 0);
 		<p class="note">
 			Materi UTS lengkap per bab ada di <a href={`${base}/materi-uts`}>Materi UTS</a>; versi
 			ringkas untuk hafalan ada di <a href={`${base}/intisari`}>Intisari &amp; Hafalan</a>.
+			Kalau baru mulai, urutkan belajar dari topik 1 → 7, lalu ulangi topik yang paling lemah
+			sehari sebelum tes.
 		</p>
 	</div>
 </Layout>
